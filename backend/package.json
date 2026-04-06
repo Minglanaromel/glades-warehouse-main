@@ -1,0 +1,67 @@
+{
+  "name": "glades-backend",
+  "version": "1.0.0",
+  "description": "GLADES INTERNATIONAL CORPORATION - Production Monitoring System",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon --delay 1 --ignore uploads/* --ignore data/* src/server.js",
+    "dev:watch": "nodemon --watch src --delay 1 src/server.js",
+    "rtsp": "node src/rtsp-stream.js",
+    "test": "node test-db.js",
+    "seed": "node src/seeders/seed.js"
+  },
+  "nodemonConfig": {
+    "delay": 1000,
+    "watch": [
+      "src"
+    ],
+    "ignore": [
+      "uploads/*",
+      "data/*",
+      "node_modules/*",
+      "*.log",
+      "uploads/excel/*"
+    ],
+    "ext": "js,json",
+    "verbose": true
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "exceljs": "^4.4.0",
+    "express": "^4.22.1",
+    "express-rate-limit": "^6.11.2",
+    "express-validator": "^7.3.2",
+    "helmet": "^7.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "jsmpeg": "^1.0.1",
+    "mongodb": "^7.1.1",
+    "mongoose": "^9.3.2",
+    "morgan": "^1.10.1",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.20.0",
+    "node-rtsp-stream": "^0.0.8",
+    "pdfkit": "^0.18.0",
+    "sequelize": "^6.37.8",
+    "socket.io": "^4.8.3",
+    "ws": "^8.18.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": [
+    "glades",
+    "production-monitoring",
+    "manufacturing",
+    "dashboard",
+    "excel-parser"
+  ],
+  "author": "GLADES INTERNATIONAL CORPORATION",
+  "license": "MIT"
+}
